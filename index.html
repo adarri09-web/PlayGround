@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#10251f" />
+  <title>Flagfall — Capture the Flag</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>FIELD NOTES <b>/ 01</b></span></div>
+      <div class="match-pill"><span class="live-dot"></span> FIELD MATCH <span class="divider">•</span> <span id="match-clock">00:00</span></div>
+      <button id="sound-button" class="icon-button" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="scoreboard">
+      <div class="team-score blue-score"><span class="team-swatch"></span><span class="team-name">BLUE</span><b id="blue-score">00</b></div>
+      <div class="score-center">FIRST TO <b>1</b></div>
+      <div class="team-score red-score"><b id="red-score">00</b><span class="team-name">RED</span><span class="team-swatch"></span></div>
+    </section>
+    <section class="mission-card" id="mission-card">
+      <div class="mission-icon" id="mission-icon">⚑</div>
+      <div><div class="eyebrow" id="mission-eyebrow">YOUR OBJECTIVE</div><div class="mission-title" id="mission-title">Get the red flag.</div><div class="mission-copy" id="mission-copy">Bring it back to your base to start the hold.</div></div>
+    </section>
+    <div class="flag-status" id="flag-status">
+      <div class="flag-chip"><span class="mini-flag blue-mini">⚑</span><span>BLUE FLAG</span><b id="blue-flag-state">HOME</b></div>
+      <div class="flag-chip"><span class="mini-flag red-mini">⚑</span><span>RED FLAG</span><b id="red-flag-state">HOME</b></div>
+    </div>
+    <div class="countdown-wrap hidden" id="countdown-wrap">
+      <div class="countdown-ring"><svg viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="44"/><circle class="ring-progress" id="ring-progress" cx="50" cy="50" r="44"/></svg><span id="countdown-number">10</span></div>
+      <div class="countdown-label">HOLD YOUR GROUND</div>
+    </div>
+    <div class="crosshair"><span></span><i></i></div>
+    <div class="bottom-left"><div class="team-label"><span class="blue-dot"></span> BLUE SQUAD <b>03</b></div><div id="player-status">RUNNER 01 <span>•</span> HEALTH <b id="health-value">100</b></div></div>
+    <div class="bottom-center"><div class="control-hint"><kbd>W A S D</kbd> MOVE <i></i><kbd>SHIFT</kbd> SPRINT <i></i><kbd>SPACE</kbd> TAG <i></i><kbd>Q</kbd> RETURN TO BASE</div></div>
+    <div class="toast hidden" id="toast"></div>
+    <div class="mobile-controls" id="mobile-controls"><div class="dpad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><button class="action-touch" id="touch-tag">TAG</button><button class="sprint-touch" id="touch-sprint">RUN</button></div>
+    <div class="overlay" id="start-screen">
+      <div class="menu-card">
+        <div class="menu-kicker"><span></span> THE SUMMER SERIES · MATCH 01</div>
+        <h1>FLAG<span>FALL</span></h1>
+        <p class="menu-subtitle">Two sides. Three crossings. One flag to bring home.</p>
+        <div class="menu-rule"></div>
+        <div class="howto"><div><span class="how-icon">↗</span><p><b>TAKE THEIR FLAG</b><small>Slip into the red camp and grab their banner.</small></p></div><div><span class="how-icon">⌂</span><p><b>MAKE IT HOME</b><small>Return to blue base while your own flag stays safe.</small></p></div><div><span class="how-icon">◷</span><p><b>HOLD FOR 10</b><small>Keep the red team off your flag until time runs out.</small></p></div></div>
+        <button id="play-button" class="play-button">ENTER THE FIELD <span>→</span></button>
+        <div class="menu-controls"><span>WASD MOVE</span><span>SHIFT SPRINT</span><span>SPACE TAG</span><span>MOUSE LOOK</span></div>
+      </div>
+      <div class="map-caption"><span>⟶</span> THREE BRIDGES · ONE LAKE · ALL HEART</div>
+    </div>
+    <div class="overlay hidden" id="end-screen"><div class="menu-card end-card"><div class="menu-kicker" id="end-kicker"><span></span> FINAL WHISTLE</div><h2 id="end-title">BLUE WINS</h2><p id="end-copy">The field belongs to you.</p><button id="rematch-button" class="play-button">PLAY AGAIN <span>↻</span></button></div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
